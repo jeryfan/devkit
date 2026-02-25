@@ -19,3 +19,14 @@ services:
     volumes:
       - ./volumes/anylisten/data:/server/data
       - ./volumes/anylisten/music:/music
+  moltis:
+    image: ghcr.io/moltis-org/moltis:latest
+    container_name: moltis
+    restart: unless-stopped
+    ports:
+      - "13131:13131"
+      - "13132:13132"
+    volumes:
+      - ./volumes/moltis/config:/home/moltis/.config/moltis
+      - ./volumes/moltis/data:/home/moltis/.moltis
+      - /var/run/docker.sock:/var/run/docker.sock
