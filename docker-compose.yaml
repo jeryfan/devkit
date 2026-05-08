@@ -30,3 +30,55 @@ services:
       - ./volumes/moltis/config:/home/moltis/.config/moltis
       - ./volumes/moltis/data:/home/moltis/.moltis
       - /var/run/docker.sock:/var/run/docker.sock
+
+  cli-proxy-api:
+    image: eceasy/cli-proxy-api:latest
+    container_name: cli-proxy-api
+    restart: unless-stopped
+    ports:
+      - "8317:8317"
+    volumes:
+      - ./volumes/cli-proxy-api/config.yaml:/CLIProxyAPI/config.yaml
+
+  1panel:
+    image: moelin/1panel:latest
+    container_name: 1panel
+    restart: unless-stopped
+    privileged: true
+    ports:
+      - "10086:10086"
+    environment:
+      - TZ=Asia/Shanghai
+      - PANEL_DEBUG=false
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./volumes/1panel:/opt/1panel
+      - /etc/localtime:/etc/localtime:ro
+
+    networks:
+      - one
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8090/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # curl -L "https://4bb1d2ab.ghelper.me/subs/clash/11b8f3394bb1d2abd4689e6ae647d3e3" -o config.yaml
+  proxy:
+    image: dreamacro/clash
+    container_name: clash
+    restart: always
+    volumes:
+      - ./clash/config.yaml:/root/.config/clash/config.yaml
+    ports:
+      - "7890:7890"
+      - "7891:7891"
+    networks:
+      - one
+
+networks:
+  one:
+    driver: bridge
+    name: one
+    external: true
