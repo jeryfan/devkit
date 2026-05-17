@@ -1,0 +1,28 @@
+{
+  "name": "devbox",
+
+  "build": { "dockerfile": "../Dockerfile", "context": ".." },
+
+  "workspaceFolder": "/workspace",
+
+  "mounts": ["source=devbox,target=/home/devbox,type=volume"],
+
+  "remoteUser": "devbox",
+  "containerEnv": { "TZ": "Asia/Shanghai" },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    // "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+  },
+  "runArgs": [
+    "--privileged",
+    "-p",
+    "8787:8787",
+    "-p",
+    "8080:8080",
+    "-p",
+    "3000:3000",
+    "-p",
+    "8000:8000"
+  ],
+  "forwardPorts": [8787, 80, 8000, 3000, 22, 8080]
+}
