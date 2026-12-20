@@ -1,0 +1,3 @@
+{$ANYLISTEN_DOMAIN} {
+	reverse_proxy anylisten:9500
+}
