@@ -1,21 +1,13 @@
 services:
-  jenkins:
-    image: jenkins/jenkins
-    container_name: jenkins
-    restart: unless-stopped
-    ports:
-      - "8080:8080"
-      - "50000:50000"
-    volumes:
-      - ./volumes/jenkins/jenkins_home:/var/jenkins_home
-    environment:
-      - JAVA_OPTS=-Duser.timezone=Asia/Shanghai
   anylisten:
     image: lyswhut/any-listen-web-server
     container_name: anylisten
     restart: unless-stopped
     ports:
       - "9500:9500"
+    environment:
+      LOGIN_PWD: "123456"
+      ALLOW_PUBLIC_DIR: "/music"
     volumes:
       - ./volumes/anylisten/data:/server/data
       - ./volumes/anylisten/music:/music
@@ -30,15 +22,6 @@ services:
       - ./volumes/moltis/config:/home/moltis/.config/moltis
       - ./volumes/moltis/data:/home/moltis/.moltis
       - /var/run/docker.sock:/var/run/docker.sock
-
-  cli-proxy-api:
-    image: eceasy/cli-proxy-api:latest
-    container_name: cli-proxy-api
-    restart: unless-stopped
-    ports:
-      - "8317:8317"
-    volumes:
-      - ./volumes/cli-proxy-api/config.yaml:/CLIProxyAPI/config.yaml
 
   1panel:
     image: moelin/1panel:latest
